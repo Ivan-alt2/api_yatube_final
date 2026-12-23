@@ -1,57 +1,42 @@
-# api_final
-api final
+# API Yatube (api_final_yatube)
 
-# Установка проекта Ubuntu, Windows
+## Описание
 
-Клонировать репозиторий:
-```
+**Yatube API** — REST API для социальной сети Yatube.
+
+Yatube — платформа для ведения блога: авторы создают публикации,
+объединяют их в группы по темам, читатели комментируют посты
+и подписываются на интересных авторов, чтобы следить за их
+новыми записями в ленте подписок.
+
+API предоставляет доступ ко всем возможностям платформы:
+
+- получение, создание, редактирование и удаление публикаций;
+- работа с группами (просмотр списка и отдельной группы);
+- комментарии к постам (создание, просмотр, правка, удаление);
+- подписки на других авторов и получение ленты подписок
+  с поиском по подпискам;
+- получение JWT-токена для аутентификации.
+
+Доступ к API неаутентифицированным пользователям — только чтение.
+Создание и изменение контента доступно только авторизованным
+пользователям; изменять и удалять объекты пользователь может
+только свои. Документация API доступна после запуска проекта
+по адресу `/redoc/`.
+
+## Технологии
+
+- Python 3.9
+- Django 3.2, Django REST Framework
+- Simple JWT — аутентификация по JWT-токенам
+- Djoser — работа с пользователями
+- django-filter — фильтрация в запросах
+- django-cors-headers — настройка CORS
+- SQLite — база данных
+
+## Установка
+
+### Клонирование репозитория
+
+```bash
 git clone git@github.com:Dumskii-Artem/api_final_yatube.git
-```
-Перейти в папку с проектом:
-```
-cd api_final_yatube/
-```
-Cоздать виртуальное окружение:
-```
-Ubuntu: python3 -m venv env
-Windows: py -3.9 -m venv env
-```
-Активировать виртуальное окружение:
-```
-Ubuntu: source env/bin/activate
-Windows: source ./env/Scripts/activate
-    или ./env/Scripts/activate
-```
-Вот так написать:
-```
-Ubuntu: python3 -m pip install --upgrade pip
-Windows: python -m pip install --upgrade pip
-```
-Установить зависимости из файла requirements.txt:
-```
-pip install -r requirements.txt
-```
-Зайти в папку:
-```
-cd yatube_api/
-```
-Выполнить миграции:
-```
-Ubuntu: python3 manage.py makemigrations
-        python3 manage.py migrate
-Windows: python manage.py makemigrations
-         python manage.py migrate
-```
-Запустить скрипт для создания пользователей,
-нужно для прохождения тестов
-
-в среде Windows выполняется в GitBash
-предварительно нужно создать виртуальное окружение в GitBash
-```
-bash ../postman_collection/set_up_data.sh 
-```
-Запустить проект:
-```
-Ubuntu: python3 manage.py runserver
-Windows: python manage.py runserver
-```
