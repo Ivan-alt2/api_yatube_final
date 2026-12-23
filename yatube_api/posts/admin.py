@@ -1,9 +1,9 @@
 from django.contrib import admin
 
-from posts.models import Group, Post, Comment, Follow
+from posts.models import Comment, Follow, Group, Post
 
 
-# Register your models here.
+@admin.register(Group)
 class GroupAdmin(admin.ModelAdmin):
     list_display = (
         'title',
@@ -12,33 +12,30 @@ class GroupAdmin(admin.ModelAdmin):
     )
 
 
+@admin.register(Post)
 class PostAdmin(admin.ModelAdmin):
     list_display = (
         'text',
         'pub_date',
         'author',
         'image',
-        'group'
+        'group',
     )
 
 
+@admin.register(Comment)
 class CommentAdmin(admin.ModelAdmin):
     list_display = (
         'author',
         'post',
         'text',
-        'created'
+        'created',
     )
 
 
+@admin.register(Follow)
 class FollowAdmin(admin.ModelAdmin):
     list_display = (
         'user',
-        'following'
+        'following',
     )
-
-
-admin.site.register(Group, GroupAdmin)
-admin.site.register(Post, PostAdmin)
-admin.site.register(Comment, CommentAdmin)
-admin.site.register(Follow, FollowAdmin)
